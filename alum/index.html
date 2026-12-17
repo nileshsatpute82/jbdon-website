@@ -336,11 +336,11 @@ footer .mark{color:var(--paper);font-size:1.2rem}
   <div class="fade">
     <div class="kicker">The film</div>
     <h2>26 seconds on <em>Phitkari.</em></h2>
-    <p class="sub">Where it comes from, what we put with it, and how to use it.</p>
+    <p class="sub">Where it comes from, what we put with it, and how to use it. Tap the video to play.</p>
+    <p class="sub" style="margin-top:10px;font-size:.92rem">Not playing? <a href="film.mp4">Open the video directly</a>.</p>
   </div>
   <div class="phone" id="phone">
-    <video id="filmVideo" src="film.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
-    <button class="big-play" id="bigPlay" type="button" aria-label="Play the film"><span></span></button>
+    <video id="filmVideo" poster="poster.jpg" controls playsinline webkit-playsinline preload="metadata"><source src="film.mp4" type="video/mp4"></video>
   </div>
 </div></section>
 </main>
@@ -363,18 +363,10 @@ addBtn.addEventListener('click',()=>{[1,2,3].forEach(turnOn);turnOn(4);addBtn.di
 ns.querySelectorAll('.orb').forEach(o=>{const g=ns.querySelector(`svg g[data-i="${o.dataset.i}"]`);
   o.addEventListener('mouseenter',()=>g.classList.add('hot'));o.addEventListener('mouseleave',()=>g.classList.remove('hot'))});
 
-// film: play button on the phone, and every "Watch the film" link
-const phone=document.getElementById('phone'),vid=document.getElementById('filmVideo');
-function playFilm(){
-  vid.controls=true;phone.classList.add('playing');vid.muted=false;
-  const p=vid.play();
-  if(p&&p.catch)p.catch(()=>{vid.muted=true;vid.play().catch(()=>{phone.classList.remove('playing')})});
-}
-document.getElementById('bigPlay').addEventListener('click',playFilm);
+// film: the phone's own player handles taps; "Watch the film" links just bring it on screen
+const phone=document.getElementById('phone');
 document.querySelectorAll('a[href="#film"]').forEach(l=>l.addEventListener('click',e=>{
-  e.preventDefault();phone.scrollIntoView({behavior:'smooth',block:'center'});playFilm();
-  history.replaceState(null,'','#film')}));
-vid.addEventListener('ended',()=>{phone.classList.remove('playing');vid.controls=false;vid.currentTime=0});
+  e.preventDefault();phone.scrollIntoView({behavior:'smooth',block:'center'});history.replaceState(null,'','#film')}));
 </script>
 </body>
 </html>
