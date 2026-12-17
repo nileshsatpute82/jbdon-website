@@ -510,6 +510,12 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){[1,2,3].for
 addBtn.addEventListener('click',()=>{[1,2,3].forEach(turnOn);turnOn(4);addBtn.disabled=true;addBtn.innerHTML='Phitkari added &nbsp;✓'});
 ns.querySelectorAll('.orb').forEach(o=>{const g=ns.querySelector(`svg g[data-i="${o.dataset.i}"]`);
   o.addEventListener('mouseenter',()=>g.classList.add('hot'));o.addEventListener('mouseleave',()=>g.classList.remove('hot'))});
+// "Watch the film": centre the phone and start playing
+const filmV=document.querySelector('#film video');
+document.querySelectorAll('a[href="#film"]').forEach(l=>l.addEventListener('click',e=>{
+  e.preventDefault();filmV.scrollIntoView({behavior:'smooth',block:'center'});
+  filmV.muted=false;filmV.play().catch(()=>{filmV.muted=true;filmV.play().catch(()=>{})});
+  history.replaceState(null,'','#film')}));
 // marquee duplicate for seamless loop
 const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;
 // mist particles
